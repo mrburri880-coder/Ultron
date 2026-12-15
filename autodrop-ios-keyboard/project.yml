@@ -1,0 +1,36 @@
+name: AutoDrop
+options:
+  bundleIdPrefix: com.autodrop
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  AutoDrop:
+    type: application
+    platform: iOS
+    sources:
+      - path: AutoDropApp
+    dependencies:
+      - target: AutoDropKeyboard
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.autodrop.app
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: 5.0
+  AutoDropKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: AutoDropKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.autodrop.app.keyboard
+        PRODUCT_NAME: AutoDropKeyboard
+        INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.keyboard-service
+        INFOPLIST_KEY_NSExtension_NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).KeyboardViewController"
+        INFOPLIST_KEY_NSExtension_NSExtensionAttributes_PrimaryLanguage: en
+        INFOPLIST_KEY_NSExtension_NSExtensionAttributes_IsASCIICapable: YES
+        INFOPLIST_KEY_NSExtension_NSExtensionAttributes_RequestsOpenAccess: NO
+        SWIFT_VERSION: 5.0
+        APPLICATION_EXTENSION_API_ONLY: YES
