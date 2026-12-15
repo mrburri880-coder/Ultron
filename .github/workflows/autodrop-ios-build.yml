@@ -1,0 +1,20 @@
+name: Build AutoDrop iOS (unsigned simulator check)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "autodrop-ios-keyboard/**"
+      - ".github/workflows/autodrop-ios-build.yml"
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: autodrop-ios-keyboard
+        run: xcodegen generate
+      - name: Build for iOS Simulator
+        working-directory: autodrop-ios-keyboard
+        run: xcodebuild -project AutoDrop.xcodeproj -scheme AutoDrop -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
